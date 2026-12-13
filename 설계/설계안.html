@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>외화선생님 설계안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study plan for one learner, clear and friendly
+   IDEA a railway line map: a lesson is a ride through stations, the month is a line of four stops
+   PICTURE the lesson route drawn large, six stations with the two Claude stops marked
+   COLOUR white ground, sumi ink, line indigo #2546a8, vermilion #d8361f for what is missing; night #10131a
+   TYPE Zen Maru Gothic for titles and Japanese + Noto Sans KR for text
+   LAYOUT title and finding across the top, the route full width under it; then gaps, mockups, apps, choices */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131a);--ink:light-dark(#16181d,#eef0f4);--mute:light-dark(#596070,#a5abba);--line:light-dark(#dfe2e8,#2a303c);--panel:light-dark(#f3f4f7,#181c26);--ind:light-dark(#2546a8,#7f9cff);--indf:light-dark(#2546a8,#2f4aa0);--ver:light-dark(#d8361f,#ff6e57);--ok:light-dark(#1d7f47,#53cf8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+.jp{font-family:"Zen Maru Gothic","Noto Sans KR",sans-serif}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,4.4vw,48px)/1.08 "Zen Maru Gothic","Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:22em}
+h2{font:700 28px/1.15 "Zen Maru Gothic","Noto Sans KR",sans-serif;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+.lead{font-size:18px;max-width:46em;margin:0}
+.note{color:var(--mute);font-size:14px}
+.toc{display:flex;gap:6px;overflow-x:auto;margin-top:18px}
+.toc a{flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px}
+/* route */
+.route{position:relative;margin-top:28px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:12px;border-radius:6px;background:var(--indf)}
+.st{position:relative;text-align:center;padding:0 6px}
+.dot{width:68px;height:68px;margin:6px auto 12px;border-radius:50%;background:var(--bg);border:6px solid var(--indf);display:grid;place-items:center;font:700 22px "Zen Maru Gothic",sans-serif;position:relative}
+.st.cl .dot{border-color:var(--ver)}
+.st b{display:block;font-size:17px}
+.st span{display:block;font-size:14px;color:var(--mute)}
+.st .tag{font-style:normal;display:inline-block;margin-top:6px;font-size:13px;padding:2px 8px;border-radius:999px;background:var(--panel);color:var(--mute)}
+.st.cl .tag{background:color-mix(in srgb,var(--ver) 14%,var(--bg));color:var(--ver)}
+.keyl{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--mute)}
+.keyl i{display:inline-block;width:14px;height:14px;border-radius:50%;border:4px solid var(--indf);vertical-align:-2px;margin-right:5px}
+.keyl i.c{border-color:var(--ver)}
+/* month */
+.month{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.wk{border-top:8px solid var(--indf);background:var(--panel);border-radius:0 0 12px 12px;padding:14px}
+.wk b{display:block;font-size:18px}.wk ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.panelband{background:var(--panel)}
+/* table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td.now{color:var(--mute)}
+.miss{color:var(--ver);font-weight:700;white-space:nowrap}
+.have{color:var(--ok);font-weight:700;white-space:nowrap}
+/* phones */
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:20px}
+.ph{border:2px solid var(--ink);border-radius:30px;padding:14px 12px 16px;background:var(--bg);max-width:330px;width:100%;margin:0 auto}
+.ph .bar{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);padding:0 8px 8px}
+.ph h4{margin:4px 6px 10px;font-size:16px}
+.cap{text-align:center;font-size:14px;color:var(--mute);margin-top:8px}
+.vline{position:relative;padding-left:34px;display:grid;gap:10px}
+.vline::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:8px;border-radius:4px;background:var(--indf)}
+.vs{position:relative;background:var(--panel);border-radius:12px;padding:8px 10px;font-size:14px}
+.vs::before{content:"";position:absolute;left:-28px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:4px solid var(--indf)}
+.vs.done{opacity:.6}.vs.now{outline:2px solid var(--ind)}.vs.now::before{border-color:var(--ver)}
+.vs b{display:block;font-size:15px}
+.drill{text-align:center;padding:10px 4px}
+.drill .ko{font-size:15px;color:var(--mute)}
+.drill .ja{font:700 24px/1.4 "Zen Maru Gothic",sans-serif;margin:8px 0}
+.drill .ja u{text-decoration:none;display:inline-block;min-width:3.2em;border-bottom:3px solid var(--ind);color:transparent}
+.steps3{display:flex;gap:4px;justify-content:center;margin:6px 0 10px}
+.steps3 span{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--panel);color:var(--mute)}
+.steps3 span.on{background:var(--ind);color:#fff}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.tiles span{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:700 16px "Zen Maru Gothic",sans-serif;background:var(--bg)}
+.mbtn{display:block;text-align:center;border-radius:12px;padding:12px;font-weight:700;margin-top:12px;background:var(--ind);color:#fff}
+.bub{background:var(--panel);border-radius:12px;padding:8px 10px;margin:6px 0;font-size:14px}
+.bub .ja{font:700 17px "Zen Maru Gothic",sans-serif}
+.bub.me{background:var(--ind);color:#fff;margin-left:30%}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.ctrl span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 9px}
+.ctrl span.on{border-color:var(--ind);color:var(--ind);font-weight:700}
+/* apps */
+.apps td:first-child{font-weight:700;white-space:nowrap}
+/* choices */
+.qs{display:grid;gap:16px;margin-top:16px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0}
+legend{font-weight:700;font-size:17px;padding:0 6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-radius:10px;cursor:pointer}
+.opt:hover{background:var(--panel)}
+.opt input{width:20px;height:20px;margin-top:3px;flex:none}
+.opt small{display:block;color:var(--mute)}
+.rec{color:var(--ind);font-weight:700;font-size:13px;margin-left:4px}
+.out{margin-top:18px;border:2px solid var(--ind);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.out p{margin:0 0 10px}
+button{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--ind);background:var(--ind);color:#fff;font-weight:700;padding:8px 16px;cursor:pointer}
+:root[data-theme=dark] button,:root[data-theme=dark] .mbtn,:root[data-theme=dark] .bub.me,:root[data-theme=dark] .steps3 span.on{color:#0d1020}
+button:focus-visible,.opt:focus-within,.toc a:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+.src{font-size:14px;columns:2 320px;padding-left:18px}
+.src a{color:var(--ind);overflow-wrap:anywhere}
+@media(max-width:860px){.phones{grid-template-columns:minmax(0,1fr)}.month{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr);gap:14px;padding-left:10px}.route::before{left:38px;right:auto;top:20px;bottom:20px;width:12px;height:auto}.st{display:grid;grid-template-columns:68px minmax(0,1fr);gap:0 14px;text-align:left;align-items:center}.st .dot{margin:0;grid-row:span 3}.month{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}}
+</style>
+</head>
+<body>
+<section class="band">
+ <div class="in">
+  <h1>유료 앱의 뼈대는 “배우기 → 따라 말하기 → 상황극 → 복습”이에요</h1>
+  <p class="lead">조사한 앱 14개가 거의 같은 순서로 초보를 가르쳐요. 지금 우리 앱에는 가나·문장·회화·복습이 <b>따로따로</b> 있어서, 오늘 무엇을 할지 정해 주는 <b>레슨 길</b>과 회화 전에 입을 푸는 <b>따라 말하기 드릴</b>이 빠져 있어요. 아래 노선처럼 한 레슨을 10분짜리 한 번의 여행으로 묶으면 돼요.</p>
+  <div class="route" aria-label="레슨 한 번의 순서">
+   <div class="st"><div class="dot">1</div><b>대화 듣기</b><span>장면 대화 4줄을 자막과 함께</span><em class="tag">무료</em></div>
+   <div class="st"><div class="dot">2</div><b>표현 카드</b><span>새 표현 3개, 빈칸 패턴</span><em class="tag">무료</em></div>
+   <div class="st"><div class="dot">3</div><b>따라 말하기</b><span>보고 → 일부 가리고 → 한국어만 보고</span><em class="tag">무료</em></div>
+   <div class="st"><div class="dot">4</div><b>조각 맞추기</b><span>낱말 조각으로 문장 만들기</span><em class="tag">무료</em></div>
+   <div class="st cl"><div class="dot">5</div><b>상황극</b><span>하나 선생님이 점원, 과제 3개</span><em class="tag">Claude 사용</em></div>
+   <div class="st cl"><div class="dot">6</div><b>리포트 → 복습</b><span>고칠 점 3개, 표현장 저장</span><em class="tag">Claude 사용</em></div>
+  </div>
+  <div class="keyl"><span><i></i>사용량 없이 앱 안에서 처리</span><span><i class="c"></i>Claude 사용량을 씀 (한 레슨에 약 8~12번)</span></div>
+  <nav class="toc" aria-label="목차"><a href="#month">4주 노선</a><a href="#gap">빠진 것</a><a href="#screens">화면 미리보기</a><a href="#apps">앱별 정리</a><a href="#pick">고를 것</a></nav>
+ </div>
+</section>
+
+<section class="band panelband" id="month">
+ <div class="in">
+  <h2>4주 노선: 가나에서 여행 회화까지</h2>
+  <p class="note" style="margin:0">Tofugu·Duolingo·시원스쿨의 순서를 합쳤어요. 하루 목표는 10분이에요.</p>
+  <div class="month">
+   <div class="wk"><b>1주 히라가나</b><ul><li>하루 10자, 5자씩 묶음</li><li>보고 고르기 → 듣고 고르기</li><li>단어 읽기: すし, えき, みず</li><li>주말: 탁음과 작은 ゃゅょ・っ</li></ul></div>
+   <div class="wk"><b>2주 가타카나</b><ul><li>같은 방식으로 5자씩</li><li>외래어로 연습: ホテル, タクシー, トイレ</li><li>생존 단어 20개: すみません, ください, いくら, どこ</li></ul></div>
+   <div class="wk"><b>3주 장면 단원</b><ul><li>하루 1~2 장면, 레슨 1번 = 위 노선 1~6</li><li>공항 → 교통 → 호텔 → 식당 → 편의점·쇼핑 → 길 묻기 → 응급</li></ul></div>
+   <div class="wk"><b>4주 섞어서 복습</b><ul><li>틀린 것 모음과 간격 복습(1·3·7일)</li><li>듣기만 모드 0.7배속</li><li>간판·메뉴 읽기 퀴즈</li><li>한글 발음은 점점 숨김</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="gap">
+ <div class="in">
+  <h2>유료 앱에 있고 우리 앱에 없는 것</h2>
+  <p class="note" style="margin:0 0 12px">빨간 글씨가 새로 만들 것이에요. 상황극 말고는 모두 Claude 사용량 없이 돌아가요.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>기능</th><th>어느 앱</th><th>지금 우리 앱</th><th>할 일</th></tr></thead>
+   <tbody>
+    <tr><td data-l="기능">오늘 할 레슨을 정해 주는 길(진도 지도)</td><td data-l="어느 앱">Duolingo, Speak</td><td data-l="지금" class="now">탭 4개를 알아서 골라야 함</td><td data-l="할 일" class="miss">새로 만들기</td></tr>
+    <tr><td data-l="기능">가나 5자씩 묶음, 듣고 고르기, 단어 읽기</td><td data-l="어느 앱">Tofugu, Duolingo</td><td data-l="지금" class="now">줄 단위 열림, 보고 고르기만</td><td data-l="할 일" class="miss">더하기</td></tr>
+    <tr><td data-l="기능">따라 말하기 드릴 (보기 → 가리기 → 기억)</td><td data-l="어느 앱">Speak, Pimsleur</td><td data-l="지금" class="now">없음</td><td data-l="할 일" class="miss">새로 만들기</td></tr>
+    <tr><td data-l="기능">낱말 조각으로 문장 만들기</td><td data-l="어느 앱">Duolingo, LingoDeer, Renshuu</td><td data-l="지금" class="now">없음</td><td data-l="할 일" class="miss">새로 만들기</td></tr>
+    <tr><td data-l="기능">장면 대화 4줄 듣기</td><td data-l="어느 앱">Pimsleur, 시원스쿨, Busuu</td><td data-l="지금" class="now">없음 (바로 상황극)</td><td data-l="할 일" class="miss">새로 만들기</td></tr>
+    <tr><td data-l="기능">첫 대답은 모범 문장을 보여 주고 점점 스스로</td><td data-l="어느 앱">Speak, Duolingo</td><td data-l="지금" class="now">힌트 버튼만</td><td data-l="할 일" class="miss">더하기</td></tr>
+    <tr><td data-l="기능">자막 켜기·끄기 (일본어 / 한국어 / 끔)</td><td data-l="어느 앱">Duolingo, Langua</td><td data-l="지금" class="now">발음만 켜고 끔</td><td data-l="할 일" class="miss">더하기</td></tr>
+    <tr><td data-l="기능">교정 방식 고르기 (매번 / 끝에만)</td><td data-l="어느 앱">Langua</td><td data-l="지금" class="now">매번 고침</td><td data-l="할 일" class="miss">더하기</td></tr>
+    <tr><td data-l="기능">느리게 듣기, 답 제안, 한국어로 말해도 됨</td><td data-l="어느 앱">거의 모든 앱</td><td data-l="지금" class="now">있음</td><td data-l="할 일" class="have">유지</td></tr>
+    <tr><td data-l="기능">끝 리포트, 표현 저장, 간격 복습</td><td data-l="어느 앱">Speak, Loora, LingoDeer</td><td data-l="지금" class="now">있음</td><td data-l="할 일" class="have">유지 + 틀린 것 모음</td></tr>
+    <tr><td data-l="기능">한글 발음이 점점 사라짐</td><td data-l="어느 앱">시원스쿨 방식 + 조사 권고</td><td data-l="지금" class="now">켜기/끄기만</td><td data-l="할 일" class="miss">더하기</td></tr>
+    <tr><td data-l="기능">연속 학습일, 하루 목표</td><td data-l="어느 앱">모든 앱</td><td data-l="지금" class="now">없음</td><td data-l="할 일" class="miss">새로 만들기</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band panelband" id="screens">
+ <div class="in">
+  <h2>새 화면 미리보기 (폰 기준)</h2>
+  <p class="note" style="margin:0">모양을 보여 주는 그림이에요. 실제 앱에서 만들 화면 3개예요.</p>
+  <div class="phones">
+   <div><div class="ph"><div class="bar"><span>오늘</span><span>연속 4일 · 목표 10분</span></div><h4>오늘의 노선</h4>
+    <div class="vline">
+     <div class="vs done"><b>히라가나 か행</b>다 외움</div>
+     <div class="vs done"><b>단어 읽기 5개</b>すし, えき…</div>
+     <div class="vs now"><b>장면: 라멘집 주문</b>새 표현 3개 · 약 10분</div>
+     <div class="vs"><b>복습 카드 6장</b>어제 틀린 것 포함</div>
+    </div><span class="mbtn">이어서 하기</span></div><p class="cap">홈: 오늘 할 일을 노선으로</p></div>
+   <div><div class="ph"><div class="bar"><span>라멘집 · 3/6</span><span>따라 말하기</span></div>
+    <div class="drill"><div class="steps3"><span>보고</span><span class="on">가리고</span><span>기억</span></div>
+     <div class="ko">이거 주세요.</div>
+     <div class="ja">これを <u>____</u></div>
+     <div class="note">코레오 쿠다사이 · 키보드 마이크로 말해요</div>
+     <div class="tiles"><span>ください</span><span>です</span><span>どこ</span></div>
+    </div><span class="mbtn">말했어요</span></div><p class="cap">드릴: 단어를 하나씩 가려 가며</p></div>
+   <div><div class="ph"><div class="bar"><span>라멘집 · 5/6</span><span>과제 1/3</span></div>
+    <div class="ctrl"><span class="on">자막 일본어</span><span>한국어</span><span>끔</span><span>느리게</span></div>
+    <div class="bub"><div class="ja">ごちゅうもんは？</div>고츄-몽와? · 주문은요?</div>
+    <div class="bub" style="border:2px dashed var(--ind)">이렇게 말해 보세요<div class="ja">らーめんを ください。</div></div>
+    <div class="bub me">らーめんを ください</div>
+    <div class="ctrl"><span>답 제안</span><span>한국어로 말하기</span><span>끝내기</span></div>
+   </div><p class="cap">상황극: 첫 대답은 모범 문장 제공</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="apps">
+ <div class="in">
+  <h2>앱별로 어떻게 가르치나</h2>
+  <p class="note" style="margin:0 0 12px">공식 페이지, 앱스토어 설명, 사용 후기로 확인했어요. 직접 깔아 보지는 않았어요.</p>
+  <div class="scroll"><table class="stack apps">
+   <thead><tr><th>앱</th><th>쓰는 법</th><th>화면 특징</th><th>따라 할 점</th></tr></thead>
+   <tbody>
+    <tr><td data-l="앱">Speak</td><td data-l="쓰는 법">짧은 영상 → 따라 말하기 드릴 → AI 질문답 → 상황극(과제 3개)</td><td data-l="화면">맞은 단어가 실시간으로 켜짐, 원어민 소리와 내 녹음 비교</td><td data-l="따라 할 점">단어를 점점 가리는 드릴, 실수로 복습 레슨 만들기</td></tr>
+    <tr><td data-l="앱">Praktika</td><td data-l="쓰는 법">목표(여행)와 수준을 고르고 아바타와 5분 대화</td><td data-l="화면">문장마다 「피드백」 버튼, 대답 길이 설정</td><td data-l="따라 할 점">대화 중에는 눌러야만 보이는 교정</td></tr>
+    <tr><td data-l="앱">Duolingo Max</td><td data-l="쓰는 법">학습 길 중간에 통화 칸, 초보는 이끌어 주는 통화</td><td data-l="화면">자막 버튼, 끝나면 대화 기록, 「왜 틀렸어?」 채팅</td><td data-l="따라 할 점">초보용·자유 대화 2단계</td></tr>
+    <tr><td data-l="앱">Langua</td><td data-l="쓰는 법">대화 → 끝나면 플래시카드</td><td data-l="화면">전구(답 제안), 거북이(50~90% 속도), 번역</td><td data-l="따라 할 점">교정 강도 고르기, 저장 단어를 다음 대화에 다시 씀</td></tr>
+    <tr><td data-l="앱">Talkpal</td><td data-l="쓰는 법">채팅·역할극·통화 등 7가지 방식</td><td data-l="화면">단어별 발음 점수 색</td><td data-l="따라 할 점">피할 것: 초보를 일본어 자유 대화에 바로 넣기</td></tr>
+    <tr><td data-l="앱">Duolingo 일본어</td><td data-l="쓰는 법">히라가나 먼저, 쓸 단어부터, 문자 탭 따로</td><td data-l="화면">한 화면 한 문제, 낱말 조각, 아래에서 올라오는 정답 띠</td><td data-l="따라 할 점">외운 글자가 표에서 켜짐</td></tr>
+    <tr><td data-l="앱">LingoDeer</td><td data-l="쓰는 법">새 항목 2~3개씩 카드 → 짝 맞추기 → 문장</td><td data-l="화면">로마자·가나 숨기기 설정, 5분 레슨</td><td data-l="따라 할 점">쉬운 고르기부터, 타자는 마지막에</td></tr>
+    <tr><td data-l="앱">Tofugu</td><td data-l="쓰는 법">5자씩, 그림 연상법, 5분·10분 뒤 다시 떠올리기</td><td data-l="화면">읽기만, 쓰기 없음</td><td data-l="따라 할 점">하루 이틀 만에 히라가나 끝내는 묶음 순서</td></tr>
+    <tr><td data-l="앱">Pimsleur</td><td data-l="쓰는 법">대화 듣기 → 한국어 질문 → 내가 먼저 말하고 정답 듣기</td><td data-l="화면">소리 중심</td><td data-l="따라 할 점">점점 간격을 늘려 다시 묻기</td></tr>
+    <tr><td data-l="앱">시원스쿨 왕초보</td><td data-l="쓰는 법">히라가나 2강 → 여행 주제 회화 30강</td><td data-l="화면">모든 문장에 한글 발음</td><td data-l="따라 할 점">한국어 어순으로 설명</td></tr>
+    <tr><td data-l="앱">기초일본어회화</td><td data-l="쓰는 법">22개 여행 장면, 700문장</td><td data-l="화면">0.7·1.0·1.5배속, 가리기 모드</td><td data-l="따라 할 점">장면 목록과 속도 버튼</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band panelband" id="pick">
+ <div class="in">
+  <h2>고를 것</h2>
+  <p class="note" style="margin:0">고른 뒤 아래 문장을 복사해서 채팅에 붙여 주세요. 추천은 조사 결과에 맞춘 것이에요.</p>
+  <form class="qs" id="f">
+   <fieldset><legend>1. 앱의 시작 화면</legend>
+    <label class="opt"><input type="radio" name="q1" value="오늘의 노선 홈(레슨 길)을 새로 만들고 기존 탭은 연습실로" checked><span>오늘의 노선 홈 + 기존 탭은 「연습실」<span class="rec">추천</span><small>Duolingo·Speak처럼 오늘 할 것을 정해 줌</small></span></label>
+    <label class="opt"><input type="radio" name="q1" value="지금처럼 탭 4개를 두고 레슨만 추가"><span>지금처럼 탭 4개, 레슨 탭만 추가<small>바꾸는 양이 적음</small></span></label>
+   </fieldset>
+   <fieldset><legend>2. 상황극에서 틀렸을 때</legend>
+    <label class="opt"><input type="radio" name="q2" value="교정 방식을 설정에서 고르게 하고 기본은 매번 고치고 따라 말하기" checked><span>설정에서 고르기, 기본은 「매번 고치고 따라 말하기」<span class="rec">추천</span><small>Langua 방식 + 브릿지TV 영상 방식</small></span></label>
+    <label class="opt"><input type="radio" name="q2" value="대화 중에는 안 고치고 끝 리포트에서만 고치기"><span>대화 중엔 안 고치고 끝에만<small>대화가 덜 끊김, 대신 바로 못 고침</small></span></label>
+   </fieldset>
+   <fieldset><legend>3. 한글 발음 표시</legend>
+    <label class="opt"><input type="radio" name="q3" value="한글 발음은 처음엔 보이고, 3번 맞히면 눌러야 보이게" checked><span>처음엔 보이고, 3번 맞히면 눌러야 보임<span class="rec">추천</span><small>つ·장음·っ는 한글로 정확히 못 적어서 점점 떼기</small></span></label>
+    <label class="opt"><input type="radio" name="q3" value="한글 발음은 항상 보이게"><span>항상 보이기<small>편하지만 가나 읽기가 늦게 늚</small></span></label>
+   </fieldset>
+   <fieldset><legend>4. 첫 장면 단원 순서</legend>
+    <label class="opt"><input type="radio" name="q4" value="장면 순서는 공항, 교통, 호텔, 식당, 편의점·쇼핑, 길 묻기, 응급" checked><span>여행 순서대로: 공항 → 교통 → 호텔 → 식당 → 쇼핑 → 길 → 응급<span class="rec">추천</span></span></label>
+    <label class="opt"><input type="radio" name="q4" value="장면 순서는 식당, 편의점·쇼핑, 길 묻기 먼저 그다음 공항, 교통, 호텔, 응급"><span>자주 쓰는 순서: 식당 → 편의점 → 길 먼저<small>여행 중 가장 많이 말하는 곳부터</small></span></label>
+   </fieldset>
+   <fieldset><legend>5. 연속 학습일과 하루 목표</legend>
+    <label class="opt"><input type="radio" name="q5" value="연속 학습일과 하루 목표 10분을 넣기" checked><span>넣기 (하루 10분)<span class="rec">추천</span></span></label>
+    <label class="opt"><input type="radio" name="q5" value="연속 학습일과 하루 목표는 빼기"><span>빼기<small>부담 없이 할 때만</small></span></label>
+   </fieldset>
+  </form>
+  <div class="out"><p id="sent"></p><button type="button" id="copy">문장 복사</button> <span class="note" id="cmsg"></span></div>
+ </div>
+</section>
+
+<section class="band" id="src">
+ <div class="in">
+  <h2>출처</h2>
+  <ul class="src">
+   <li><a href="https://www.speak.com/blog/how-speak-reinvents-language-learning">Speak 공식 블로그</a></li>
+   <li><a href="https://lingtuitive.com/blog/speak-review">Speak 일본어 사용 후기</a></li>
+   <li><a href="https://languatalk.com/blog/praktika-review/">Praktika 후기</a></li>
+   <li><a href="https://apps.apple.com/app/id1624701477">Praktika 앱스토어</a></li>
+   <li><a href="https://blog.duolingo.com/beginner-video-call-with-falstaff">Duolingo 초보 영상통화</a></li>
+   <li><a href="https://blog.duolingo.com/video-call-research-report">Duolingo 영상통화 연구</a></li>
+   <li><a href="https://blog.duolingo.com/learning-to-read-japanese-characters">Duolingo 일본어 문자 학습</a></li>
+   <li><a href="https://apps.apple.com/us/app/langua-ai-language-learning/id6737520234">Langua 앱스토어</a></li>
+   <li><a href="https://lingopie.com/blog/talkpal-ai-review/">Talkpal 후기</a></li>
+   <li><a href="https://www.hellotalk.com/en/blog/loora-review">Loora 후기</a></li>
+   <li><a href="https://www.tofugu.com/japanese-learning-resources-database/lingodeer/">LingoDeer 후기 (Tofugu)</a></li>
+   <li><a href="https://www.tofugu.com/japanese/learn-hiragana/">Tofugu 히라가나 학습법</a></li>
+   <li><a href="https://www.pimsleur.com/the_pimsleur_method">Pimsleur 방법</a></li>
+   <li><a href="https://www.busuu.com/en/japanese/alphabet/hiragana">Busuu 히라가나</a></li>
+   <li><a href="https://www.renshuu.org/">Renshuu</a></li>
+   <li><a href="https://japan.siwonschool.com/m/?s=detail&amp;code=00004532">시원스쿨 왕초보 탈출</a></li>
+   <li><a href="https://apps.apple.com/us/app/id1404715181">기초일본어회화 앱스토어</a></li>
+  </ul>
+ </div>
+</section>
+<script>
+{
+const f=document.getElementById('f'),out=document.getElementById('sent');
+const upd=()=>{const v=['q1','q2','q3','q4','q5'].map(n=>f.querySelector('input[name='+n+']:checked').value);out.textContent='외화선생님 이렇게 만들어 줘: '+v.join(' / ')+'.'};
+f.addEventListener('change',upd);upd();
+document.getElementById('copy').addEventListener('click',()=>{const m=document.getElementById('cmsg');navigator.clipboard.writeText(out.textContent).then(()=>{m.textContent='복사했어요. 채팅에 붙여 주세요.'}).catch(()=>{m.textContent='복사가 막혔어요. 위 문장을 길게 눌러 복사해 주세요.'})});
+}
+</script>
+</body>
+</html>
